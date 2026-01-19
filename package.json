@@ -1,0 +1,36 @@
+{
+  "name": "admin-web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/eslint": "^1.12.1",
+    "@nuxt/fonts": "^0.12.1",
+    "@nuxt/hints": "^1.0.0-alpha.5",
+    "@nuxt/icon": "^2.1.1",
+    "@nuxt/image": "^2.0.0",
+    "@nuxt/test-utils": "^3.21.0",
+    "@nuxtjs/i18n": "^10.2.1",
+    "@pinia/nuxt": "^0.11.3",
+    "dayjs": "^1.11.10",
+    "dayjs-nuxt": "2.1.11",
+    "eslint": "^9.0.0",
+    "nuxt": "^4.2.2",
+    "nuxt-csurf": "1.6.5",
+    "nuxt-snackbar": "^1.3.0",
+    "nuxt-zod-i18n": "^1.12.1",
+    "pinia": "^3.0.4",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "vue": "^3.5.26",
+    "vue-router": "^4.6.4",
+    "vuetify": "latest",
+    "vuetify-nuxt-module": "latest"
+  },
+  "packageManager": "pnpm@10.27.0"
+}
