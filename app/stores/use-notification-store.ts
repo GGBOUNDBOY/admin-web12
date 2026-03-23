@@ -1,18 +1,21 @@
 import type {ResponseData} from "~~/server/types/response-data";
 
+const DEFAULT_RESPONSE_DATA: ResponseData = {
+    code: '',
+    message: '',
+    data: {}
+}
 export const useNotificationStore = defineStore('notification-store',
     {
         state: () => ({
-            messages: [{}],
+            messages: [DEFAULT_RESPONSE_DATA],
         }),
         getters: {
-            getMessages: state => state.messages || [],
+            getMessage: state => state.messages || [],
         },
         actions: {
-            setNotificationMessage<T>(data: ResponseData<T>) {
-                if (data) {
-                    this.messages.push(data)
-                }
+            addMessage<T>(data: ResponseData<T>) {
+                this.messages.push(data)
             },
             clear() {
                 this.messages = []

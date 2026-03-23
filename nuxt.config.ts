@@ -85,7 +85,6 @@ export default defineNuxtConfig({
     debug: true,
   },
   pinia: {
-    storesDirs: ['./stores/**'],
   },
   i18n: {
     locales:
@@ -106,7 +105,7 @@ export default defineNuxtConfig({
     detectBrowserLanguage: {
       useCookie: true,
       alwaysRedirect: true,
-      cookieKey: 'language_redirected',
+      cookieKey: 'language',
       cookieCrossOrigin: true,
       redirectOn: 'root',
     },
@@ -141,8 +140,17 @@ export default defineNuxtConfig({
     defaultTimezone: 'Asia/Shanghai',
   },
   runtimeConfig: {
+    serverUrl: process.env.SERVER_HOST,
+    clientCode: process.env.CLIENT_CODE,
+    clientSecret: process.env.CLIENT_SECRET,
     public: {
-      csrfProtection: false // dev only
-    }
-  }
+      saePublicKey: process.env.PUBLIC_KEY,
+      serverMethod: process.env.SERVER_METHOD,
+    },
+  },
+  snackbar: {
+    top: true,
+    center: true,
+    duration: 2000
+  },
 })

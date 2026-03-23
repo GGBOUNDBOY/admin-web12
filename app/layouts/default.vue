@@ -1,17 +1,23 @@
 <template>
-  <v-container>
-    <v-btn variant="text" @click="login">测试2</v-btn>
-  </v-container>
+    <login-form v-if="!useAuthentication.isAuthentication" @success="onLoginSuccess" />
 </template>
+
 <script setup lang="ts">
 import type {Authentication} from "~~/server/types/authentication";
-const useAuthentication = useAuthenticationStore();
+import {useResponseSuccess} from "../utils/use-response-result";
+
+const useAuthentication = useAuthenticationStore()
+
+const onLoginSuccess = () => {
+  // 登录成功后的跳转或刷新逻辑可在此处理
+}
+
 const login = async () => {
-  const response = await usePostEventFetch<Authentication>('/anonymous/oauth/token', {
+  const response = await usePostEventFetchNotification<Authentication>('/anonymous/oauth/token', {
     body: {}
   })
-  if(response && response.accessToken){
-    useAuthentication.setAuthentication(response);
+  if (useResponseSuccess(response)) {
+    useAuthentication.setAuthentication(response)
   }
 }
 </script>

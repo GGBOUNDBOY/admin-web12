@@ -1,4 +1,4 @@
-import type {Authentication} from "~/types/authentication";
+import type {Authentication} from "~~/server/types/authentication";
 
 const DEFAULT_AUTHENTICATE: Authentication = {
     accessToken: '',
