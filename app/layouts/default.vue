@@ -1,5 +1,5 @@
 <template>
-    <login-form v-if="!useAuthentication.isAuthentication" @success="onLoginSuccess" />
+  <form-login/>
 </template>
 
 <script setup lang="ts">
